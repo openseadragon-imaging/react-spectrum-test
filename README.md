@@ -1,4 +1,4 @@
-# react-sppectrum-test
+# react-spectrum-test
 
 - [TanStack Router Docs](https://tanstack.com/router)
 
