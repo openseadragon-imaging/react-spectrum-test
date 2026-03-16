@@ -4,18 +4,29 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import macros from 'unplugin-parcel-macros';
 import optimizeLocales from '@react-aria/optimize-locales-plugin';
 
+function withNormalizedMacroIds(plugin) {
+  return {
+    ...plugin,
+    name: `${plugin.name}-normalized-ids`,
+    transform(code, id) {
+      return plugin.transform?.call(this, code, id.replace(/\?.*$/, ''));
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   appType: 'spa', // 'spa' | 'mpa' | 'custom'
   plugins: [
-    macros.vite(), // Must be first!
+    //macros.vite(), // Must be first!
+    withNormalizedMacroIds(macros.vite()), // Must be first!
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
     {
       ...optimizeLocales.vite({
-        locales: ['en-US']
+        locales: ['en-US'],
       }),
-      enforce: 'pre'
+      enforce: 'pre',
     },
   ],
   build: {
