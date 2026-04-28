@@ -13,7 +13,7 @@
   "arrowParens": "always",
   "requirePragma": false,
   "insertPragma": false,
-  "checkIgnorePragma*": false,
+  "checkIgnorePragma": false,
   "proseWrap": "preserve",
   "htmlWhitespaceSensitivity": "css",
   "vueIndentScriptAndStyle": false,

@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import * as React from 'react';
 import { style } from '@react-spectrum/s2/style' with { type: 'macro' };
 
 export const Route = createFileRoute('/about')({

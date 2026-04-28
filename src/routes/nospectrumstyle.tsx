@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import * as React from 'react';
 //import { style } from '@react-spectrum/s2/style' with { type: 'macro' };
 
 export const Route = createFileRoute('/nospectrumstyle')({
@@ -22,7 +21,7 @@ export const Route = createFileRoute('/nospectrumstyle')({
 function NoSpectrumStyleComponent() {
   return (
     <div>
-      <h4>No React Spectrum style macro!</h4>
+      <h4>No React Spectrum style macro</h4>
     </div>
   );
 }

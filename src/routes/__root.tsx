@@ -1,7 +1,6 @@
-import * as React from 'react';
-import { Provider } from '@react-spectrum/s2';
+import { Provider } from '@react-spectrum/s2/Provider';
 import {
-  Link,
+  //Link,
   Outlet,
   createRootRoute,
   useRouter,
@@ -9,14 +8,14 @@ import {
   useLocation,
   type NavigateOptions,
   type ToOptions,
-  createFileRoute,
+  //createFileRoute,
 } from '@tanstack/react-router';
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
+//import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { style } from '@react-spectrum/s2/style' with { type: 'macro' };
-import { Tabs, TabList, Tab, TabPanel } from '@react-spectrum/s2';
+import { Tabs, TabList, Tab /*, TabPanel*/ } from '@react-spectrum/s2';
 
 // Configure the type of the `href` and `routerOptions` props on all React Spectrum components.
-declare module '@react-spectrum/s2' {
+declare module '@react-spectrum/s2/Provider' {
   interface RouterConfig {
     href: ToOptions;
     routerOptions: Omit<NavigateOptions, keyof ToOptions>;
@@ -43,8 +42,7 @@ function RootComponent() {
         width: '100vw',
         margin: 0,
         padding: 0,
-        backgroundColor: 'blue-subtle',
-        color: 'white',
+        backgroundColor: 'turquoise-subtle',
       })}
       router={{
         navigate: (href, opts) => {
@@ -67,7 +65,7 @@ function RootComponent() {
         onSelectionChange={(key) => {
           navigate({ to: key.toString() });
         }}
-        selectedKey={ location.href }
+        selectedKey={location.href}
       >
         <TabList aria-label="Tabs">
           <Tab id="/">Home</Tab>
